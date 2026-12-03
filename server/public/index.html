@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b17">
+<title>Student Attendance & Leave Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="login">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="hero">
+    <svg class="crest" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 12v18c0 16-10 26-24 30C18 56 8 46 8 30V12z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M32 19 17 25.5 32 32l15-6.5z" fill="currentColor"/><path d="M24 31v7c0 3 4 5 8 5s8-2 8-5v-7M47 26v10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <p class="eyebrow">Scientia &middot; Disciplina &middot; Integritas</p>
+    <h1>Student Attendance<br><span>&amp; Leave Portal</span></h1>
+    <p class="lead">Track every class, know your eligibility instantly, and apply for leave in seconds.</p>
+    <ul class="perks"><li>Live attendance with 75% eligibility tracking</li><li>One-tap leave applications with faculty remarks</li><li>Smart risk forecast that warns before you fall short</li></ul>
+  </div>
+  <div class="auth glass">
+    <div class="tabs"><button type="button" data-act="tab" data-id="in" class="on">Sign in</button><button type="button" data-act="tab" data-id="up">Student sign up</button></div>
+    <form id="loginForm" novalidate>
+      <label>Username<input id="lu" autocomplete="username" placeholder="admin, or your roll number"></label>
+      <label>Password<input id="lp" type="password" autocomplete="current-password" placeholder="••••••••"></label>
+      <div class="err" id="lerr"></div>
+      <button class="btn full">Sign in</button>
+      <p class="hint">Demo — Admin: admin / admin123 &nbsp;·&nbsp; Student: student / student123</p>
+    </form>
+    <form id="signupForm" novalidate hidden>
+      <div class="grid2">
+        <label>Full name<input name="name" autocomplete="name"></label>
+        <label>Roll number<input name="roll" placeholder="e.g. CS201"></label>
+        <label>Email<input name="email" type="email" autocomplete="email"></label>
+        <label>Phone (10 digits)<input name="phone" inputmode="numeric" maxlength="10"></label>
+        <label>Course<input name="course" placeholder="e.g. B.Tech CSE"></label>
+        <label id="codeRow" hidden>Sign-up code<input name="code"></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password"></label>
+        <label>Confirm password<input name="confirm" type="password" autocomplete="new-password"></label>
+      </div>
+      <div class="err" id="serr"></div>
+      <button class="btn full">Create my account</button>
+      <p class="hint">Your roll number becomes your login ID.</p>
+    </form>
+  </div>
+</section>
+<div id="app" hidden>
+  <aside id="sidebar">
+    <div class="brand"><svg class="crest sm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 56 12v18c0 16-10 26-24 30C18 56 8 46 8 30V12z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 19 17 25.5 32 32l15-6.5z" fill="currentColor"/><path d="M24 31v7c0 3 4 5 8 5s8-2 8-5v-7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><span>SALMS<small>Attendance &amp; Leave</small></span></div>
+    <nav id="nav"></nav>
+    <button class="btn ghost logout" data-act="logout">Log out</button>
+  </aside>
+  <main><header id="top"></header><div id="view"></div></main>
+</div>
+<div id="modal"></div>
+<script src="ml.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
